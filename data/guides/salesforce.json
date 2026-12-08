@@ -1,0 +1,27 @@
+{
+  "slug": "salesforce",
+  "app_name": "Salesforce",
+  "category": "Placeholder",
+  "auth_type": "Placeholder",
+  "difficulty": 5,
+  "difficulty_reason": "Placeholder score for UI testing only; not researched.",
+  "setup_time_estimate": "Pending research",
+  "approval_time_estimate": "Pending research",
+  "cost": "Unknown",
+  "requirements": [],
+  "steps": [],
+  "gotchas": [],
+  "agent_can_do": [],
+  "human_must_do": [],
+  "evidence": [
+    {
+      "claim": "Stub only; no verified provider claims.",
+      "confidence": "unknown"
+    }
+  ],
+  "managed_alternative": {
+    "relevant": false,
+    "notes": "Placeholder; relevance not assessed."
+  },
+  "last_researched": "1970-01-01"
+}

@@ -1,0 +1,6 @@
+import type { Guide } from './schema';
+export const DISCLAIMER = "Guidance is sourced and dated — always verify against the provider's live docs before you submit.";
+export function guideToMarkdown(g: Guide): string {
+ const list = (title: string, items: string[]) => `## ${title}\n\n${items.length ? items.map(x=>`- ${x}`).join('\n') : 'Pending research.'}`;
+ return [`# ${g.app_name} — OAuth setup guide`, DISCLAIMER, `- Category: ${g.category}\n- Auth type: ${g.auth_type}\n- Difficulty: ${g.last_researched==='1970-01-01'?'Not assessed':`${g.difficulty}/5`}\n- Reason: ${g.difficulty_reason}\n- Setup: ${g.setup_time_estimate}\n- Approval: ${g.approval_time_estimate}\n- Cost: ${g.cost}\n- Last researched: ${g.last_researched==='1970-01-01'?'Not yet researched':g.last_researched}`,list('Requirements',g.requirements),`## Steps\n\n${g.steps.map((s,i)=>`${i+1}. **${s.title}** — ${s.description}${s.source?`\n   Source: ${s.source}`:''}`).join('\n\n') || 'Pending research.'}`,list('Gotchas',g.gotchas),list('Agent can do',g.agent_can_do),list('Human must do',g.human_must_do),`## Evidence\n\n${g.evidence.map(e=>`- [${e.confidence}] ${e.claim}\n  Source: ${e.source_url || 'Not supplied'}`).join('\n') || 'No evidence yet.'}`,`## Managed alternative\n\nRelevant: ${g.managed_alternative.relevant?'Yes':'No'}\n\n${g.managed_alternative.notes}`].join('\n\n')+'\n';
+}

@@ -1,0 +1,250 @@
+{
+  "slug": "slack",
+  "app_name": "Slack",
+  "category": "Team communication",
+  "auth_type": "OAuth 2.0 authorization code",
+  "difficulty": 3,
+  "difficulty_reason": "Multi-workspace OAuth requires distribution configuration; commercial Marketplace listing adds formal review (difficulty 4).",
+  "setup_time_estimate": "30–90 minutes (inferred, assuming working callback)",
+  "approval_time_estimate": "Unlisted distribution is separate from Marketplace review; preliminary feedback up to 10 business days, functional feedback up to 10 weeks for new apps.",
+  "cost": "Registration and review fees UNVERIFIED; workspace plans and hosting separate.",
+  "requirements": [
+    "Slack development workspace",
+    "App name and bot/user scope plan",
+    "HTTPS callback URL and secure credential storage"
+  ],
+  "steps": [
+    {
+      "title": "Create app in development workspace",
+      "description": "Open https://api.slack.com/apps. https://api.slack.com/apps — create an app associated with a development workspace; configure OAuth & Permissions and Manage Distribution. Distribution guide, SDK configuration.",
+      "source": "https://docs.slack.dev/tools/java-slack-sdk/guides/app-distribution/"
+    },
+    {
+      "title": "Configure OAuth & Permissions and redirect URL",
+      "description": "development workspace, requested permissions and HTTPS redirect URL for distributed OAuth. Redirect must match configured URL or an allowed subdirectory; no fragment. Homepage/privacy policy mandatory fields for listing vs basic registration: UNVERIFIED. OAuth flow, Distribution.",
+      "source": "https://docs.slack.dev/app-management/distribution/"
+    },
+    {
+      "title": "Implement OAuth v2 token exchange",
+      "description": "client ID and client secret; installation can yield bot and/or user tokens. Signing secret is separate from OAuth credentials; its registration details UNVERIFIED here. OAuth flow.",
+      "source": "https://docs.slack.dev/authentication/installing-with-oauth/"
+    },
+    {
+      "title": "Enable distribution and test external workspace installation",
+      "description": "undistributed = one workspace; unlisted distributed = OAuth installations across workspaces; listed = reviewed Marketplace entry. Distribution.",
+      "source": "https://docs.slack.dev/app-management/distribution/"
+    },
+    {
+      "title": "Prepare Marketplace submission if commercial distribution requires it",
+      "description": "single-workspace install and unlisted pilot differ from commercial distribution. Slack recommends Marketplace approval for commercial distribution. Listing prerequisites include a functional public app, testing outside the development workspace and at least ten active workspaces. Preliminary feedback up to ten business days; functional feedback up to ten weeks for new apps, six weeks for updates. Videos help reviewers; universal mandatory video, separate security assessment and fee UNVERIFIED. Review guide.",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+    }
+  ],
+  "gotchas": [
+    "`bad_redirect_uri` if authorization and exchange callbacks disagree; `invalid_team_for_non_distributed_app` for other workspaces; scopes accumulate until token revocation; published configuration changes may require renewed review. OAuth errors, Review updates."
+  ],
+  "agent_can_do": [
+    "Extract bot versus user scope requirements",
+    "Draft OAuth callback and installation test checklist",
+    "Prepare Marketplace review checklist and demo script"
+  ],
+  "human_must_do": [
+    "Create app and approve installation in development workspace",
+    "Securely store client secret and installation tokens",
+    "Recruit at least ten active pilot workspaces for listing",
+    "Submit Marketplace listing and respond to reviewers"
+  ],
+  "evidence": [
+    {
+      "claim": "https://api.slack.com/apps — create an app associated with a development workspace; configure OAuth & Permissions and Manage Distribution.",
+      "source_url": "https://docs.slack.dev/tools/java-slack-sdk/guides/app-distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Distribution guide, SDK configuration.",
+      "source_url": "https://docs.slack.dev/tools/java-slack-sdk/guides/app-distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "https://api.slack.com/apps — create an app associated with a development workspace; configure OAuth & Permissions and Manage Distribution. Distribution guide, SDK configuration.",
+      "source_url": "https://api.slack.com/apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "https://api.slack.com/apps — create an app associated with a development workspace; configure OAuth & Permissions and Manage Distribution. Distribution guide, SDK configuration.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "client ID and client secret; installation can yield bot and/or user tokens.",
+      "source_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Signing secret is separate from OAuth credentials; its registration details UNVERIFIED here.",
+      "source_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "OAuth flow.",
+      "source_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "development workspace, requested permissions and HTTPS redirect URL for distributed OAuth.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Redirect must match configured URL or an allowed subdirectory; no fragment.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Homepage/privacy policy mandatory fields for listing vs basic registration: UNVERIFIED.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "OAuth flow, Distribution.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "development workspace, requested permissions and HTTPS redirect URL for distributed OAuth. Redirect must match configured URL or an allowed subdirectory; no fragment. Homepage/privacy policy mandatory fields for listing vs basic registration: UNVERIFIED. OAuth flow, Distribution.",
+      "source_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "bot `scope` and `user_scope` differ; examples `chat:write`, `channels:history`, `channels:read`.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Sign-in scopes conflict with ordinary app scopes in the same flow.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Marketplace reviewers assess requested permissions against implemented functionality.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google-style classification UNVERIFIED.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "OAuth flow, Review.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "bot `scope` and `user_scope` differ; examples `chat:write`, `channels:history`, `channels:read`. Sign-in scopes conflict with ordinary app scopes in the same flow. Marketplace reviewers assess requested permissions against implemented functionality. Google-style classification UNVERIFIED. OAuth flow, Review.",
+      "source_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "single-workspace install and unlisted pilot differ from commercial distribution.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Slack recommends Marketplace approval for commercial distribution.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Listing prerequisites include a functional public app, testing outside the development workspace and at least ten active workspaces.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Preliminary feedback up to ten business days; functional feedback up to ten weeks for new apps, six weeks for updates.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Videos help reviewers; universal mandatory video, separate security assessment and fee UNVERIFIED.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Review guide.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "undistributed = one workspace; unlisted distributed = OAuth installations across workspaces; listed = reviewed Marketplace entry.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Distribution.",
+      "source_url": "https://docs.slack.dev/app-management/distribution/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "registration and review fee not explicitly verified; workspace subscription, API limitations and hosting are separate considerations.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Review guide.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "`bad_redirect_uri` if authorization and exchange callbacks disagree; `invalid_team_for_non_distributed_app` for other workspaces; scopes accumulate until token revocation; published configuration changes may require renewed review.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "OAuth errors, Review updates.",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "`bad_redirect_uri` if authorization and exchange callbacks disagree; `invalid_team_for_non_distributed_app` for other workspaces; scopes accumulate until token revocation; published configuration changes may require renewed review. OAuth errors, Review updates.",
+      "source_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Composio offers two managed Slack apps with differing limits and triggers; shared quotas and scope/branding constraints apply.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Managed vs custom.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Exact limits/pricing UNVERIFIED.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Multi-workspace OAuth requires distribution configuration; commercial Marketplace listing adds formal review (difficulty 4).",
+      "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "30–90 minutes (inferred, assuming working callback)",
+      "source_url": "https://docs.slack.dev/tools/java-slack-sdk/guides/app-distribution/",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "Proposed agent/human division: Extract bot versus user scope requirements; Draft OAuth callback and installation test checklist; Prepare Marketplace review checklist and demo script; Create app and approve installation in development workspace; Securely store client secret and installation tokens; Recruit at least ten active pilot workspaces for listing; Submit Marketplace listing and respond to reviewers",
+      "source_url": "https://docs.slack.dev/tools/java-slack-sdk/guides/app-distribution/",
+      "confidence": "inferred"
+    }
+  ],
+  "managed_alternative": {
+    "relevant": true,
+    "notes": "Composio managed Slack OAuth reduces registration work but shares quotas and limits branding and scope control."
+  },
+  "last_researched": "2026-12-08",
+  "validation_status": "0 tested, 27 docs-tagged (manual verification pending), 3 inferred, 7 unknown — see research/VALIDATION.md"
+}

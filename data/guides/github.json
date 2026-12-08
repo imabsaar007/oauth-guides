@@ -1,0 +1,239 @@
+{
+  "slug": "github",
+  "app_name": "GitHub",
+  "category": "Developer tools",
+  "auth_type": "OAuth 2.0 authorization code",
+  "difficulty": 1,
+  "difficulty_reason": "Basic personal OAuth; organization approval can increase difficulty.",
+  "setup_time_estimate": "15–30 minutes (inferred, assuming callback endpoint exists)",
+  "approval_time_estimate": "No separate review identified for ordinary personal OAuth; organization approval timing UNVERIFIED.",
+  "cost": "Registration and listing fees UNVERIFIED.",
+  "requirements": [
+    "GitHub account with verified email",
+    "Application name, homepage and callback URL",
+    "Server-side secret storage"
+  ],
+  "steps": [
+    {
+      "title": "Open registration console",
+      "description": "Open https://github.com/settings/applications/new. https://github.com/settings/applications/new — personal settings → Developer settings → OAuth Apps → New OAuth App. Registration guide.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    },
+    {
+      "title": "Enter application name, homepage and callback",
+      "description": "application name, homepage and callback; description optional. Current documentation allows up to ten callback URLs, unlike older single-callback guides. Device flow is optional. Privacy policy requirement for basic registration: UNVERIFIED. Registration guide. Wildcard callback matching is configurable; when enabled, host excluding subdomains and port must match and the path must be within the registered path. Redirect rules.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+    },
+    {
+      "title": "Generate and securely store client secret",
+      "description": "client ID and client secret for server-side code exchange; user access token after authorization. OAuth flow.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+    },
+    {
+      "title": "Implement authorization-code exchange and request minimal scopes",
+      "description": "`user:email` reads private email; `repo` is broad repository access, not a read-only source-code permission; `admin:org` cannot elevate a non-admin. Google-style sensitive/restricted classification or scope-specific central verification: UNVERIFIED. Permissions.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+    },
+    {
+      "title": "Authorize and check organization access",
+      "description": "ordinary personal authorization does not appear to require a separate provider review. Organization owners may need to approve access to private organization resources [docs]. Admin turnaround, review fee, video and security review for ordinary registration: UNVERIFIED. Organization policy.",
+      "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+    }
+  ],
+  "gotchas": [
+    "verified email needed for authorization; restricted organizations may expose only public resources until approval; SAML organizations may require an active SSO session. User authorization."
+  ],
+  "agent_can_do": [
+    "Fetch callback rules and draft registration fields",
+    "Recommend minimal scopes and generate callback test checklist",
+    "Prepare organization approval request"
+  ],
+  "human_must_do": [
+    "Sign in and register the OAuth app",
+    "Store client secret in a secret manager and authorize account",
+    "Ask organization owner to approve access if restricted"
+  ],
+  "evidence": [
+    {
+      "claim": "https://github.com/settings/applications/new — personal settings → Developer settings → OAuth Apps → New OAuth App.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Registration guide.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "https://github.com/settings/applications/new — personal settings → Developer settings → OAuth Apps → New OAuth App. Registration guide.",
+      "source_url": "https://github.com/settings/applications/new",
+      "confidence": "docs"
+    },
+    {
+      "claim": "client ID and client secret for server-side code exchange; user access token after authorization.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "OAuth flow.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "application name, homepage and callback; description optional.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Current documentation allows up to ten callback URLs, unlike older single-callback guides.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Device flow is optional.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Privacy policy requirement for basic registration: UNVERIFIED.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Registration guide.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Wildcard callback matching is configurable; when enabled, host excluding subdomains and port must match and the path must be within the registered path.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Redirect rules.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "application name, homepage and callback; description optional. Current documentation allows up to ten callback URLs, unlike older single-callback guides. Device flow is optional. Privacy policy requirement for basic registration: UNVERIFIED. Registration guide. Wildcard callback matching is configurable; when enabled, host excluding subdomains and port must match and the path must be within the registered path. Redirect rules.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "`user:email` reads private email; `repo` is broad repository access, not a read-only source-code permission; `admin:org` cannot elevate a non-admin.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google-style sensitive/restricted classification or scope-specific central verification: UNVERIFIED.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Permissions.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "ordinary personal authorization does not appear to require a separate provider review.",
+      "source_url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "Organization owners may need to approve access to private organization resources [docs].",
+      "source_url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "Admin turnaround, review fee, video and security review for ordinary registration: UNVERIFIED.",
+      "source_url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Organization policy.",
+      "source_url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "users authorize the OAuth app as themselves; organization policies independently govern access.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "GitHub Apps are a distinct integration model with installation-level permissions.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Marketplace eligibility, listing prerequisites and review timing for OAuth Apps: UNVERIFIED.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "App types.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "no registration fee is stated in the registration guide; explicit free-registration guarantee and marketplace fees UNVERIFIED.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Registration guide.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "verified email needed for authorization; restricted organizations may expose only public resources until approval; SAML organizations may require an active SSO session.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "User authorization.",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Composio-managed GitHub app avoids registering your own client.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Shared provider quotas and less control of branding/scopes are tradeoffs.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Managed vs custom.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Exact plan pricing UNVERIFIED.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Basic personal OAuth; organization approval can increase difficulty.",
+      "source_url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "15–30 minutes (inferred, assuming callback endpoint exists)",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "Proposed agent/human division: Fetch callback rules and draft registration fields; Recommend minimal scopes and generate callback test checklist; Prepare organization approval request; Sign in and register the OAuth app; Store client secret in a secret manager and authorize account; Ask organization owner to approve access if restricted",
+      "source_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "confidence": "inferred"
+    }
+  ],
+  "managed_alternative": {
+    "relevant": true,
+    "notes": "Composio managed GitHub OAuth avoids own client registration but trades away some branding and scope control and shares quotas."
+  },
+  "last_researched": "2026-12-08",
+  "validation_status": "0 tested, 22 docs-tagged (manual verification pending), 6 inferred, 7 unknown — see research/VALIDATION.md"
+}

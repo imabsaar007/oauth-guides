@@ -1,0 +1,230 @@
+{
+  "slug": "notion",
+  "app_name": "Notion",
+  "category": "Knowledge management",
+  "auth_type": "OAuth 2.0 authorization code",
+  "difficulty": 2,
+  "difficulty_reason": "Direct public OAuth requires capability configuration and page selection; Marketplace listing is separate.",
+  "setup_time_estimate": "30–60 minutes (inferred, assuming working callback)",
+  "approval_time_estimate": "No Marketplace review prerequisite for direct OAuth; listing review timeline UNVERIFIED.",
+  "cost": "OAuth registration and listing fees UNVERIFIED.",
+  "requirements": [
+    "Notion account and developer portal access",
+    "Connection details, redirect URI and installation scope",
+    "Content and user-information capability plan"
+  ],
+  "steps": [
+    {
+      "title": "Create OAuth integration in developer portal",
+      "description": "Open https://app.notion.com/developers/connections. https://app.notion.com/developers/connections — Developer portal, create OAuth integration. Authorization.",
+      "source": "https://developers.notion.com/guides/authorization/overview"
+    },
+    {
+      "title": "Choose installation scope and capabilities",
+      "description": "capabilities govern content read/write/insert and access to user information, including email; users also select pages. Google-style sensitive/restricted classification UNVERIFIED. Capabilities.",
+      "source": "https://www.notion.com/help/create-integrations-with-the-notion-api"
+    },
+    {
+      "title": "Configure redirect URI and retrieve client credentials",
+      "description": "connection details, redirect URI(s), installation scope (any workspace or selected workspaces); optional template URL. Exact mandatory homepage/privacy policy/terms fields and redirect matching exceptions UNVERIFIED. Authorization.",
+      "source": "https://developers.notion.com/guides/authorization/overview"
+    },
+    {
+      "title": "Implement authorization and token exchange",
+      "description": "OAuth client ID, client secret and authorization URL; token exchange yields access and refresh tokens. Internal connections instead use a static API token. Authorization.",
+      "source": "https://developers.notion.com/guides/authorization/overview"
+    },
+    {
+      "title": "Authorize workspace and select pages; test resource access",
+      "description": "users must grant page access; wrong workspace or missing resource access can prevent API operations. Workspace selection and page picker are part of consent. Installation help, Authorization.",
+      "source": "https://developers.notion.com/guides/authorization/overview"
+    }
+  ],
+  "gotchas": [
+    "users must grant page access; wrong workspace or missing resource access can prevent API operations. Workspace selection and page picker are part of consent. Installation help, Authorization."
+  ],
+  "agent_can_do": [
+    "Extract capability and installation scope rules",
+    "Draft callback configuration and page-access test checklist",
+    "Prepare gallery listing checklist if needed"
+  ],
+  "human_must_do": [
+    "Sign in and create integration with intended installation scope",
+    "Store client secret securely",
+    "Authorize workspace and select permitted pages",
+    "Submit gallery listing if desired"
+  ],
+  "evidence": [
+    {
+      "claim": "https://app.notion.com/developers/connections — Developer portal, create OAuth integration.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Authorization.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "https://app.notion.com/developers/connections — Developer portal, create OAuth integration. Authorization.",
+      "source_url": "https://app.notion.com/developers/connections",
+      "confidence": "docs"
+    },
+    {
+      "claim": "OAuth client ID, client secret and authorization URL; token exchange yields access and refresh tokens.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Internal connections instead use a static API token.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Authorization.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "connection details, redirect URI(s), installation scope (any workspace or selected workspaces); optional template URL.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Exact mandatory homepage/privacy policy/terms fields and redirect matching exceptions UNVERIFIED.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Authorization.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "capabilities govern content read/write/insert and access to user information, including email; users also select pages.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google-style sensitive/restricted classification UNVERIFIED.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Capabilities.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "docs"
+    },
+    {
+      "claim": "OAuth authorization can begin once client credentials and callback are configured, without Marketplace review.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Listing review timeline, fee, video and security review requirements UNVERIFIED.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Authorization.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "internal connections are workspace-specific; OAuth integrations can target selected workspaces or any workspace.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Only any-workspace connections qualify for gallery listing; listing metadata is separate.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Installation scope cannot be changed after creation.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Connection types, Authorization.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "internal connections are workspace-specific; OAuth integrations can target selected workspaces or any workspace. Only any-workspace connections qualify for gallery listing; listing metadata is separate. Installation scope cannot be changed after creation. Connection types, Authorization.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "docs"
+    },
+    {
+      "claim": "OAuth registration and listing fees UNVERIFIED.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Internal connection creation is available on Free and Plus for workspace owners, but that is not proof of zero fees for every public OAuth use case.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Plan permissions.",
+      "source_url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+      "confidence": "docs"
+    },
+    {
+      "claim": "users must grant page access; wrong workspace or missing resource access can prevent API operations.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Workspace selection and page picker are part of consent.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Installation help, Authorization.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "docs"
+    },
+    {
+      "claim": "users must grant page access; wrong workspace or missing resource access can prevent API operations. Workspace selection and page picker are part of consent. Installation help, Authorization.",
+      "source_url": "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Composio lists Notion among OAuth toolkits using managed authentication by default; custom credentials may be used for different branding or scopes.",
+      "source_url": "https://docs.composio.dev/reference/v3/api-reference/auth-configs",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Auth configs.",
+      "source_url": "https://docs.composio.dev/reference/v3/api-reference/auth-configs",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Exact current plan pricing and capability coverage UNVERIFIED.",
+      "source_url": "https://docs.composio.dev/reference/v3/api-reference/auth-configs",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Direct public OAuth requires capability configuration and page selection; Marketplace listing is separate.",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "30–60 minutes (inferred, assuming working callback)",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "Proposed agent/human division: Extract capability and installation scope rules; Draft callback configuration and page-access test checklist; Prepare gallery listing checklist if needed; Sign in and create integration with intended installation scope; Store client secret securely; Authorize workspace and select permitted pages; Submit gallery listing if desired",
+      "source_url": "https://developers.notion.com/guides/authorization/overview",
+      "confidence": "inferred"
+    }
+  ],
+  "managed_alternative": {
+    "relevant": true,
+    "notes": "Composio managed Notion OAuth avoids own client registration but custom credentials offer more control over branding and scopes."
+  },
+  "last_researched": "2026-12-08",
+  "validation_status": "0 tested, 25 docs-tagged (manual verification pending), 3 inferred, 5 unknown — see research/VALIDATION.md"
+}

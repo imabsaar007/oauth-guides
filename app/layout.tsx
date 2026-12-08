@@ -1,0 +1,5 @@
+import './globals.css';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+export const metadata: Metadata = { title: 'OAuth Setup Guides', description: 'Evidence-backed OAuth setup guides for agent builders.' };
+export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) { return <html lang="en"><body><a href="#main" className="skip-link">Skip to content</a><header className="site-nav border-b border-slate-200 bg-white"><nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-wrap items-center gap-5 px-5 py-4 text-sm"><Link href="/" className="mr-auto font-bold tracking-tight">OAuth<span className="text-slate-500"> / </span>Guides</Link><Link href="/">Library</Link><Link href="/about">About</Link><Link href="/generate" className="primary">Generate →</Link></nav></header><main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-5 py-8 sm:py-12">{children}</main><footer className="site-footer mx-auto max-w-5xl border-t px-5 py-6 text-xs text-slate-600">APM Integrations · Take-home demo · <Link href="/about" className="underline">Evidence methodology</Link></footer></body></html>; }

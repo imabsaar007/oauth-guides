@@ -1,0 +1,331 @@
+{
+  "slug": "google",
+  "app_name": "Google",
+  "category": "Productivity and identity",
+  "auth_type": "OAuth 2.0 authorization code",
+  "difficulty": 4,
+  "difficulty_reason": "External production app with sensitive scopes requires formal verification; restricted scopes can raise difficulty to 5.",
+  "setup_time_estimate": "1–3 hours (inferred, assuming working callback and policy pages)",
+  "approval_time_estimate": "Brand: 2–3 business days; sensitive: 10 business days; restricted: six weeks, plus assessment where applicable. Estimates not guarantees.",
+  "cost": "Registration fee and assessor price UNVERIFIED; restricted server-side data may require annual assessment.",
+  "requirements": [
+    "Google Cloud project and enabled target API",
+    "App name, support and developer contact emails",
+    "Audience, scopes, exact redirect URI",
+    "Verified domains, homepage and privacy policy for production review"
+  ],
+  "steps": [
+    {
+      "title": "Configure Branding and Audience",
+      "description": "Open https://console.cloud.google.com/auth/branding. app name, support email, audience, developer contact email; configure requested scopes and web client redirect URIs. Production verification involves homepage, privacy policy and ownership of associated domains. Redirect URI must match exactly, including scheme, case and trailing slash. Consent configuration, Policy compliance, Redirect rules.",
+      "source": "https://developers.google.com/identity/protocols/oauth2/web-server"
+    },
+    {
+      "title": "Configure Data Access and minimal scopes",
+      "description": "Gmail `gmail.send` is sensitive; `gmail.readonly`, `gmail.modify`, `gmail.compose`, `gmail.metadata` and full `https://mail.google.com/` are restricted. Drive `drive`, `drive.readonly` and `drive.metadata.readonly` are restricted. These shorthand scope names use the `https://www.googleapis.com/auth/` prefix except the full mail URL. Consult the console classification for every requested scope; the examples are not exhaustive. Production sensitive/restricted access triggers verification subject to exceptions. Gmail scope classification, Restricted scope list, Verification overview.",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "title": "Create web application OAuth client",
+      "description": "web application client ID and client secret; access token after consent, refresh token when offline access is granted. Web server flow.",
+      "source": "https://developers.google.com/identity/protocols/oauth2/web-server"
+    },
+    {
+      "title": "Implement callback and offline access if needed",
+      "description": "web application client ID and client secret; access token after consent, refresh token when offline access is granted. Web server flow.",
+      "source": "https://developers.google.com/identity/protocols/oauth2/web-server"
+    },
+    {
+      "title": "Prepare scope justification and submit verification",
+      "description": "Google FAQ estimates brand review at 2–3 business days, sensitive review at 10 business days and restricted review at six weeks. Submit scope justifications and a demo showing how requested data is used. Restricted data accessible through a third-party server requires an independent security assessment and annual renewal. Permitted use cases also constrain restricted access. Exact assessment price and direct verification fee: UNVERIFIED. Timeline FAQ, Demo requirements, Restricted review.",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    }
+  ],
+  "gotchas": [
+    "mismatched callback causes `redirect_uri_mismatch`; requesting scopes absent from consent configuration can trigger unverified-app warnings; unverified apps can hit a 100-user cap; domain ownership and minimum necessary scope justification matter. Web flow, Unverified apps, User cap, Policies. Testing-mode refresh-token expiry specifics: UNVERIFIED in this pass."
+  ],
+  "agent_can_do": [
+    "Extract scope classifications and redirect rules",
+    "Draft scope justifications and verification checklist",
+    "Draft demo script and compare less privileged scopes"
+  ],
+  "human_must_do": [
+    "Create cloud project and verify domain ownership",
+    "Create credentials and store secret securely",
+    "Record demo video showing scope usage and submit verification",
+    "Arrange security assessment if restricted data requires it"
+  ],
+  "evidence": [
+    {
+      "claim": "Google Cloud project → Google Auth platform → Branding, Audience, Data Access, Clients.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Console entry points: https://console.cloud.google.com/auth/branding and https://console.cloud.google.com/auth/clients (project selection required; authenticated UI not tested).",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Configuration, Web server flow.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google Cloud project → Google Auth platform → Branding, Audience, Data Access, Clients. Console entry points: https://console.cloud.google.com/auth/branding and https://console.cloud.google.com/auth/clients (project selection required; authenticated UI not tested). Configuration, Web server flow.",
+      "source_url": "https://console.cloud.google.com/auth/branding",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google Cloud project → Google Auth platform → Branding, Audience, Data Access, Clients. Console entry points: https://console.cloud.google.com/auth/branding and https://console.cloud.google.com/auth/clients (project selection required; authenticated UI not tested). Configuration, Web server flow.",
+      "source_url": "https://console.cloud.google.com/auth/clients",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google Cloud project → Google Auth platform → Branding, Audience, Data Access, Clients. Console entry points: https://console.cloud.google.com/auth/branding and https://console.cloud.google.com/auth/clients (project selection required; authenticated UI not tested). Configuration, Web server flow.",
+      "source_url": "https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen",
+      "confidence": "docs"
+    },
+    {
+      "claim": "web application client ID and client secret; access token after consent, refresh token when offline access is granted.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Web server flow.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "app name, support email, audience, developer contact email; configure requested scopes and web client redirect URIs.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Production verification involves homepage, privacy policy and ownership of associated domains.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Redirect URI must match exactly, including scheme, case and trailing slash.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Consent configuration, Policy compliance, Redirect rules.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "docs"
+    },
+    {
+      "claim": "app name, support email, audience, developer contact email; configure requested scopes and web client redirect URIs. Production verification involves homepage, privacy policy and ownership of associated domains. Redirect URI must match exactly, including scheme, case and trailing slash. Consent configuration, Policy compliance, Redirect rules.",
+      "source_url": "https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen",
+      "confidence": "docs"
+    },
+    {
+      "claim": "app name, support email, audience, developer contact email; configure requested scopes and web client redirect URIs. Production verification involves homepage, privacy policy and ownership of associated domains. Redirect URI must match exactly, including scheme, case and trailing slash. Consent configuration, Policy compliance, Redirect rules.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Gmail `gmail.send` is sensitive; `gmail.readonly`, `gmail.modify`, `gmail.compose`, `gmail.metadata` and full `https://mail.google.com/` are restricted.",
+      "source_url": "https://support.google.com/cloud/answer/13463073",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Drive `drive`, `drive.readonly` and `drive.metadata.readonly` are restricted.",
+      "source_url": "https://support.google.com/cloud/answer/13463073",
+      "confidence": "docs"
+    },
+    {
+      "claim": "These shorthand scope names use the `https://www.googleapis.com/auth/` prefix except the full mail URL.",
+      "source_url": "https://support.google.com/cloud/answer/13463073",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Consult the console classification for every requested scope; the examples are not exhaustive.",
+      "source_url": "https://support.google.com/cloud/answer/13463073",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Production sensitive/restricted access triggers verification subject to exceptions.",
+      "source_url": "https://support.google.com/cloud/answer/13463073",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Gmail scope classification, Restricted scope list, Verification overview.",
+      "source_url": "https://support.google.com/cloud/answer/13463073",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Gmail `gmail.send` is sensitive; `gmail.readonly`, `gmail.modify`, `gmail.compose`, `gmail.metadata` and full `https://mail.google.com/` are restricted. Drive `drive`, `drive.readonly` and `drive.metadata.readonly` are restricted. These shorthand scope names use the `https://www.googleapis.com/auth/` prefix except the full mail URL. Consult the console classification for every requested scope; the examples are not exhaustive. Production sensitive/restricted access triggers verification subject to exceptions. Gmail scope classification, Restricted scope list, Verification overview.",
+      "source_url": "https://mail.google.com/`",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Gmail `gmail.send` is sensitive; `gmail.readonly`, `gmail.modify`, `gmail.compose`, `gmail.metadata` and full `https://mail.google.com/` are restricted. Drive `drive`, `drive.readonly` and `drive.metadata.readonly` are restricted. These shorthand scope names use the `https://www.googleapis.com/auth/` prefix except the full mail URL. Consult the console classification for every requested scope; the examples are not exhaustive. Production sensitive/restricted access triggers verification subject to exceptions. Gmail scope classification, Restricted scope list, Verification overview.",
+      "source_url": "https://www.googleapis.com/auth/`",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Gmail `gmail.send` is sensitive; `gmail.readonly`, `gmail.modify`, `gmail.compose`, `gmail.metadata` and full `https://mail.google.com/` are restricted. Drive `drive`, `drive.readonly` and `drive.metadata.readonly` are restricted. These shorthand scope names use the `https://www.googleapis.com/auth/` prefix except the full mail URL. Consult the console classification for every requested scope; the examples are not exhaustive. Production sensitive/restricted access triggers verification subject to exceptions. Gmail scope classification, Restricted scope list, Verification overview.",
+      "source_url": "https://developers.google.com/workspace/gmail/api/auth/scopes?trk=public_post_comment-text",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Gmail `gmail.send` is sensitive; `gmail.readonly`, `gmail.modify`, `gmail.compose`, `gmail.metadata` and full `https://mail.google.com/` are restricted. Drive `drive`, `drive.readonly` and `drive.metadata.readonly` are restricted. These shorthand scope names use the `https://www.googleapis.com/auth/` prefix except the full mail URL. Consult the console classification for every requested scope; the examples are not exhaustive. Production sensitive/restricted access triggers verification subject to exceptions. Gmail scope classification, Restricted scope list, Verification overview.",
+      "source_url": "https://support.google.com/cloud/answer/13464325",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google FAQ estimates brand review at 2–3 business days, sensitive review at 10 business days and restricted review at six weeks.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Submit scope justifications and a demo showing how requested data is used.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Restricted data accessible through a third-party server requires an independent security assessment and annual renewal.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Permitted use cases also constrain restricted access.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Exact assessment price and direct verification fee: UNVERIFIED.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Timeline FAQ, Demo requirements, Restricted review.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Google FAQ estimates brand review at 2–3 business days, sensitive review at 10 business days and restricted review at six weeks. Submit scope justifications and a demo showing how requested data is used. Restricted data accessible through a third-party server requires an independent security assessment and annual renewal. Permitted use cases also constrain restricted access. Exact assessment price and direct verification fee: UNVERIFIED. Timeline FAQ, Demo requirements, Restricted review.",
+      "source_url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Google FAQ estimates brand review at 2–3 business days, sensitive review at 10 business days and restricted review at six weeks. Submit scope justifications and a demo showing how requested data is used. Restricted data accessible through a third-party server requires an independent security assessment and annual renewal. Permitted use cases also constrain restricted access. Exact assessment price and direct verification fee: UNVERIFIED. Timeline FAQ, Demo requirements, Restricted review.",
+      "source_url": "https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "choose audience during consent setup; internal Workspace use and external distribution have different verification implications.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "OAuth verification is not itself a Workspace Marketplace listing.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Detailed listing review requirements and internal eligibility edge cases: UNVERIFIED.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Audience setup, Sensitive verification.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "choose audience during consent setup; internal Workspace use and external distribution have different verification implications. OAuth verification is not itself a Workspace Marketplace listing. Detailed listing review requirements and internal eligibility edge cases: UNVERIFIED. Audience setup, Sensitive verification.",
+      "source_url": "https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "registration fee, API-specific billing and assessor charges not established here.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "External assessor requirement is documented, but do not promise a free assessment.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Restricted verification.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "docs"
+    },
+    {
+      "claim": "mismatched callback causes `redirect_uri_mismatch`; requesting scopes absent from consent configuration can trigger unverified-app warnings; unverified apps can hit a 100-user cap; domain ownership and minimum necessary scope justification matter.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Web flow, Unverified apps, User cap, Policies.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Testing-mode refresh-token expiry specifics: UNVERIFIED in this pass.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "mismatched callback causes `redirect_uri_mismatch`; requesting scopes absent from consent configuration can trigger unverified-app warnings; unverified apps can hit a 100-user cap; domain ownership and minimum necessary scope justification matter. Web flow, Unverified apps, User cap, Policies. Testing-mode refresh-token expiry specifics: UNVERIFIED in this pass.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "mismatched callback causes `redirect_uri_mismatch`; requesting scopes absent from consent configuration can trigger unverified-app warnings; unverified apps can hit a 100-user cap; domain ownership and minimum necessary scope justification matter. Web flow, Unverified apps, User cap, Policies. Testing-mode refresh-token expiry specifics: UNVERIFIED in this pass.",
+      "source_url": "https://support.google.com/cloud/answer/7454865",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "mismatched callback causes `redirect_uri_mismatch`; requesting scopes absent from consent configuration can trigger unverified-app warnings; unverified apps can hit a 100-user cap; domain ownership and minimum necessary scope justification matter. Web flow, Unverified apps, User cap, Policies. Testing-mode refresh-token expiry specifics: UNVERIFIED in this pass.",
+      "source_url": "https://developers.googleblog.com/en/get-smart-about-preparing-your-app-for-oauth-verification/",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "Composio offers managed Gmail OAuth, with shared quotas and reduced branding/scope control.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Do not assume every Google API or restricted use case is covered.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Managed vs custom.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "docs"
+    },
+    {
+      "claim": "Exact pricing and scope coverage UNVERIFIED.",
+      "source_url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "confidence": "unknown"
+    },
+    {
+      "claim": "External production app with sensitive scopes requires formal verification; restricted scopes can raise difficulty to 5.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "1–3 hours (inferred, assuming working callback and policy pages)",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "inferred"
+    },
+    {
+      "claim": "Proposed agent/human division: Extract scope classifications and redirect rules; Draft scope justifications and verification checklist; Draft demo script and compare less privileged scopes; Create cloud project and verify domain ownership; Create credentials and store secret securely; Record demo video showing scope usage and submit verification; Arrange security assessment if restricted data requires it",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "confidence": "inferred"
+    }
+  ],
+  "managed_alternative": {
+    "relevant": true,
+    "notes": "Composio managed Gmail OAuth reduces client setup but shares quotas and limits branding and scope control; coverage of restricted use cases is UNVERIFIED."
+  },
+  "last_researched": "2026-12-08",
+  "validation_status": "0 tested, 40 docs-tagged (manual verification pending), 3 inferred, 10 unknown — see research/VALIDATION.md"
+}

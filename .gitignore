@@ -1,0 +1,9 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env*
+
+# Generated guides (local persistence)
+data/generated/*.json
+
+!.env.example
