@@ -1,8 +1,7 @@
 import 'server-only';
 import { GuideSchema, type Guide } from './schema';
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile, rename, rm } from 'node:fs/promises';
-import path from 'node:path';
+import { getSupabase } from './supabase';
 
 type Source = { url: string; title: string };
 type BrowserDoc = Source & { text: string };
@@ -116,23 +115,59 @@ function partialGuide(query: string, slug: string, date: string): Guide {
     evidence: [{ claim: 'No usable official documentation established.', confidence: 'unknown' }],
     managed_alternative: { relevant: false, notes: 'Unknown — not verified.' }, last_researched: date });
 }
-async function saveGuide(guide: Guide, emit: (event: Progress) => void, signal: AbortSignal) {
+async function saveGuide(
+  guide: Guide,
+  emit: (event: Progress) => void,
+  signal: AbortSignal
+) {
   checkAbort(signal);
-  emit({ type: 'progress', message: 'Building guide' });
-  const validated = GuideSchema.parse(guide);
-  const dir = path.join(process.cwd(), 'data', 'generated');
-  await mkdir(dir, { recursive: true });
-  const file = path.join(dir, `${validated.slug}.json`);
-  const temp = `${file}.tmp`;
-  try {
-    await writeFile(temp, JSON.stringify(validated, null, 2), 'utf8');
-    checkAbort(signal);
-    await rename(temp, file);
-  } finally { await rm(temp, { force: true }); }
-  console.log('[Research] Guide saved:', validated.slug);
-  emit({ type: 'done', url: `/guides/${validated.slug}?source=generated` });
-}
 
+  emit({
+    type: 'progress',
+    message: 'Building guide'
+  });
+
+  const validated = GuideSchema.parse(guide);
+  const supabase = getSupabase();
+
+  const { error } = await supabase
+    .from('generated_guides')
+    .upsert(
+      {
+        slug: validated.slug,
+        app_name: validated.app_name,
+        guide: validated,
+        updated_at: new Date().toISOString()
+      },
+      {
+        onConflict: 'slug'
+      }
+    )
+    .abortSignal(signal);
+
+  checkAbort(signal);
+
+  if (error) {
+    console.error(
+      '[Supabase] Guide save failed:',
+      error.message
+    );
+
+    throw new Error(
+      'Failed to save generated guide to database.'
+    );
+  }
+
+  console.log(
+    '[Supabase] Guide saved successfully:',
+    validated.slug
+  );
+
+  emit({
+    type: 'done',
+    url: `/guides/${validated.slug}?source=generated`
+  });
+}
 export async function generateGuide(query: string, emit: (event: Progress) => void, signal: AbortSignal) {
   query = query.trim();
   if (!query || query.length > 300) throw new Error('Enter an app name or public URL (max 300 characters).');
